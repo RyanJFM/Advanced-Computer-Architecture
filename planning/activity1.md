@@ -32,11 +32,13 @@ ex:-
     ADD rs2, rs1, rd
 ```
 
+```
  31       25 24    20 19    15 14   12 11     7 6       0
 +-----------+--------+--------+-------+---------+---------+
 |  funct7   |  rs2   |  rs1   | funct3|   rd    | opcode  |
 +-----------+--------+--------+-------+---------+---------+
      7         5        5        3       5         7
+```
 
 
 Fields:
@@ -74,6 +76,67 @@ ex:-
 ```
 just means 
 > MEM[x2 + 8] = x5
+
+**B-type : Branch type**
+> Used for conditional branching.
+> The immediate is distributed across different bit positions, allowing the instruction to encode a branch offset.
+
+ex:-
+```
+    BEQ x1, x2, LABEL
+```
+
+meaning
+```
+    if (x1 == x2)
+    PC = PC + offset
+```
+
+**U-type : Upper immediate**
+> Used for loading an immediate value into the upper 20 bits
+
+```asm
+    LUI x1, 0x12345
+```
+This instruction places the immediate value in the upper portion of the destination register.
+
+**J-type : Jump type**
+> Used for unconditional jumps.
+
+```asm
+    JAL x1, LABEL
+```
+This instruction:
+- Stores the return address in x1.
+- Jumps to the target address.
+Its immediate is also distributed across multiple bit positions.
+
+
+## opcodes
+Every standard 32-bit RISC-V instruction has a 7-bit opcode in bits [6:0].
+
+| Instruction | Opcode (binary) | Format |
+|---|---|---|
+| ADD | 0110011 | R |
+| SUB | 0110011 | R |
+| AND | 0110011 | R |
+| OR | 0110011 | R |
+| ADDI | 0010011 | I |
+| LW | 0000011 | I |
+| SW | 0100011 | S |
+| BEQ | 1100011 | B |
+| LUI | 0110111 | U |
+| JAL | 1101111 | J |
+
+Notice that multiple instructions can share the same opcode.
+
+| Instruction | Opcode | funct3 | funct7 |
+|---|---|---|---|
+| ADD | 0110011 | 000 | 0000000 |
+| SUB | 0110011 | 000 | 0100000 |
+| AND | 0110011 | 111 | 0000000 |
+| OR | 0110011 | 110 | 0000000 |
+
 
 
 
