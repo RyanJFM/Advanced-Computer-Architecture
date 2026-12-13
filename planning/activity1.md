@@ -128,7 +128,7 @@ Every standard 32-bit RISC-V instruction has a 7-bit opcode in bits [6:0].
 | LUI | 0110111 | U |
 | JAL | 1101111 | J |
 
-Notice that multiple instructions can share the same opcode.
+multiple instructions can share the same opcode.
 
 | Instruction | Opcode | funct3 | funct7 |
 |---|---|---|---|
@@ -136,6 +136,22 @@ Notice that multiple instructions can share the same opcode.
 | SUB | 0110011 | 000 | 0100000 |
 | AND | 0110011 | 111 | 0000000 |
 | OR | 0110011 | 110 | 0000000 |
+
+## What exactly is included in RV32I
+
+According to the official [RISC-V specification](RISC-V Official RV32I Specification)
+
+
+RV32I has four core instruction formats, not six:
+1. R-type
+2. I-type
+3. S-type
+4. U-type
+
+> [!IMPORTANT]
+> B-type and J-type are additional formats derived from the S-type and U-type layouts, respectively.
+
+
 
 
 
