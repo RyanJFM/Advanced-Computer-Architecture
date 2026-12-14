@@ -54,54 +54,70 @@ We need somewhere to temporarily store intermediate results.
 
 Let's understand the execution paths before drawing anything.
 Instruction 1: ADD
+
+```asm
 ADD x1, x2, x3
+```
 
 Execution:
+```
 State	Operation
 FETCH	Read instruction memory and load IR
 DECODE	Decode instruction and read x2, x3
 EXECUTE	ALU performs x2 + x3
 WRITEBACK	Write ALU result into x1
-
+```
 
 Instruction 2: LW
+``` asm
 LW x5, 8(x2)
+```
 
 Execution:
+```
 State	Operation
 FETCH	Fetch instruction
 DECODE	Decode and read x2
 ADDRESS	Calculate x2 + 8
 MEMORY READ	Read data memory
 WRITEBACK	Write loaded value into x5
+```
+> [!NOTE]
+> Notice that the ALU calculates the memory address rather than performing a conventional arithmetic operation.
 
-
-Notice that the ALU calculates the memory address rather than performing a conventional arithmetic operation.
 Instruction 3: SW
+```asm
 SW x5, 8(x2)
+```
 
 Execution:
+```
 State	Operation
 FETCH	Fetch instruction
 DECODE	Decode and read registers
 ADDRESS	Calculate x2 + 8
 MEMORY WRITE	Store x5 into memory
+```
+> [!NOTE]
+> There is no register write-back stage.
 
-
-There is no register write-back stage.
 Instruction 4: BEQ
+```asm
 BEQ x1, x2, LABEL
+```
 
 Execution:
+```
 State	Operation
 FETCH	Fetch instruction
 DECODE	Read x1 and x2
 BRANCH	Compare registers and update PC if equal
-
+```
 
 Instruction 5: JAL
+```asm
 JAL x1, LABEL
-
+```
 Execution:
 1. Fetch the instruction.
 2. Decode it and calculate the jump target.
@@ -126,7 +142,7 @@ These are the signals that coordinate the datapath.
 | PCSrc | Selects the next PC source |
 | ImmSrc | Selects the immediate encoding format |
 
-Some signals are single-bit enables, while others are multi-bit selection signals.
+*Some signals are single-bit enables, while others are multi-bit selection signals.*
 
 For example:
 
@@ -165,3 +181,4 @@ Both are possible. A unified memory more closely follows the traditional textboo
 | 11 | Memory Data Register (MDR) | 32-bit | Holds data read from memory |
 | 12 | Control Unit | FSM | Controls instruction execution |
 | 13 | Multiplexers | Various | Selects datapath inputs |
+
