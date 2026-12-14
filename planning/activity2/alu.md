@@ -18,4 +18,4 @@ We therefore need **multiplexers** to select its inputs.
 ## ALU input A multiplexer
 
 
-![PC Input A MUX](../../components/mux_a.drawio.png)
+![PC Input A MUX](../components/mux_a.drawio.png)
