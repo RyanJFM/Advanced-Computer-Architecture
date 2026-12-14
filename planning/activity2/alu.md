@@ -19,3 +19,11 @@ We therefore need **multiplexers** to select its inputs.
 
 
 ![PC Input A MUX](../components/mux_a.drawio.png)
+
+*selection signal ALUSrcA determines which input reaches the ALU.*
+
+| ALUSrcA | Selected input |
+|---|---|
+| 0 | PC |
+| 1 | A register |
+
